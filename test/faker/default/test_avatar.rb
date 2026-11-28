@@ -8,15 +8,15 @@ class TestFakerAvatar < Test::Unit::TestCase
   end
 
   def test_avatar
-    refute_nil @tester.image.match(%r{https://robohash\.org/(.+)\.png})[1]
+    refute_nil @tester.image.match(%r{\Ahttps://robohash\.org/([^.]+)\.png})[1]
   end
 
   def test_avatar_with_param
-    assert_equal('faker', @tester.image(slug: 'faker').match(%r{https://robohash\.org/(.+)\.png})[1])
+    assert_equal('faker', @tester.image(slug: 'faker').match(%r{\Ahttps://robohash\.org/([^.]+)\.png})[1])
   end
 
   def test_avatar_with_correct_size
-    assert_equal('150x320', @tester.image(slug: 'faker', size: '150x320').match(%r{https://robohash\.org/faker\.png\?size=(.+)&.*})[1])
+    assert_equal('150x320', @tester.image(slug: 'faker', size: '150x320').match(%r{\Ahttps://robohash\.org/faker\.png\?size=([^&]+)&})[1])
   end
 
   def test_avatar_with_incorrect_size

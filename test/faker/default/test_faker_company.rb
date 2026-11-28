@@ -16,7 +16,7 @@ class TestFakerCompany < Test::Unit::TestCase
   end
 
   def test_logo
-    assert_match %r{https://pigment.github.io/fake-logos/logos/medium/color/\d+\.png}, @tester.logo
+    assert_match %r{https://pigment\.github\.io/fake-logos/logos/medium/color/\d+\.png}, @tester.logo
   end
 
   def test_buzzword
