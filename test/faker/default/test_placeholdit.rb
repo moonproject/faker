@@ -8,7 +8,7 @@ class TestPlaceholdit < Test::Unit::TestCase
   end
 
   def test_placeholdit
-    refute_nil @tester.image.match(%r{https://via\.placeholder\.com/(.+)(png?)})[1]
+    refute_nil @tester.image.match(%r{\Ahttps://via\.placeholder\.com/(.+)(png?)})[1]
   end
 
   def test_avatar_with_custom_size

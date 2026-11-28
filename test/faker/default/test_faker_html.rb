@@ -52,7 +52,10 @@ class TestFakerHTML < Test::Unit::TestCase
   end
 
   def test_script
-    assert_match(/<script src=".+"><\/script>/, @tester.script)
+    script = @tester.script
+
+    assert script.start_with?('<script src="')
+    assert script.end_with?('.js"></script>')
   end
 
   def test_link

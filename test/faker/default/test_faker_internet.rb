@@ -169,7 +169,7 @@ class TestFakerInternet < Test::Unit::TestCase
         u = @tester.username(specifier: (min_length...max_length), separators: %w[=])
 
         assert u.length.between? min_length, max_length - 1
-        assert_match(/\A[a-z]+((=)?[a-z]*)*\z/, u)
+        assert_match(/\A[a-z][a-z=]*\z/, u)
       end
     end
   end
@@ -270,14 +270,14 @@ class TestFakerInternet < Test::Unit::TestCase
       password = @tester.password(min_length: 4, max_length: 6, mix_case: true, special_characters: true)
 
       assert_match(/[!@#$%\^&*]+/, password)
-      assert_match(/[A-z]+/, password)
+      assert_match(/[A-Za-z]+/, password)
     end
   end
 
   def test_deterministic_password_with_special_chars_and_mixed_case
     deterministically_verify -> { @tester.password(min_length: 4, max_length: 6, mix_case: true, special_characters: true) }, depth: 4 do |password|
       assert_match(/[!@#$%\^&*]+/, password)
-      assert_match(/[A-z]+/, password)
+      assert_match(/[A-Za-z]+/, password)
     end
   end
 
@@ -286,7 +286,7 @@ class TestFakerInternet < Test::Unit::TestCase
       password = @tester.password(min_length: 3, max_length: 6, mix_case: true, special_characters: true)
 
       assert_match(/[!@#$%\^&*]+/, password)
-      assert_match(/[A-z]+/, password)
+      assert_match(/[A-Za-z]+/, password)
     end
   end
 
